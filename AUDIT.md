@@ -1,0 +1,20 @@
+# Proof audit and prior work
+
+This is an internal second derivation and computational audit. No external referee has reviewed it.
+
+## Independent checks
+
+* In the future weighted frame, differentiate the stationary cross covariance with respect to its time coordinate. Integration by parts gives A H = 2 K − 2 L_U C. The boundary term is the covariance at the start of that frame. Also A K = (F−I)L_U C. Elimination yields A[H/2+(F−I)^{-1}K]=K, confirming the sign and left multiplication in the inverse. G and H share a past shutter shape despite using distinct past frames. Stationarity of X is essential.
+* For the resonant example, det(A) = p²(a²+w²). Cayley–Hamilton gives A^{-2} = [(tr A)² I − det(A) I − (tr A) A]/det(A)². Its diagonal difference has positive sign for s>0. Normalizing the symmetric part requires absolute values for u>1. The singular normalization u=1 is unused. The map T is part of constructing distinct physical drifts, not an unknown observation map.
+* At fixed u, the scaled rate is 2a times x/(4a²−x) with x=u²(a²+w²), strictly increasing on the positive admissible interval. The diffusion loses strict positivity at the upper endpoint. No example there is claimed. Arbitrarily large finite multiplicity does not imply infinite multiplicity for one law.
+* check.py uses 64-node Gauss–Legendre quadrature and matrix exponentials, including a defective stable Jordan block, reversible drift and a fast rotor. Exact rational checks avoid rounding the square root at the two-winding benchmark. audit.py separately solves the stationary Kronecker system and evolves the augmented Lyapunov equation for three consecutive frame integrals. It sets the observed variance to 100 I and tests positivity of the necessary camera covariance. Three frames test the implementation. Gaussianity plus geometric positive lags proves the all-frame statement.
+* Failure criteria include a singular H at a stable drift with positive diffusion, unequal normalized lag matrices at common admissible parameters, or failure of diffusion positivity inside the stated interval. Temporal camera correlations or motion-dependent localization errors can invalidate the inverse. A calibrated common noise level changes the negative problem. No optimality among all shutter shapes follows.
+
+## Literature comparison
+
+1. [Godrèche and Luck, Eq. 2.29](https://arxiv.org/pdf/1807.00694) gives the OU entropy trace with B = −A and Q = BC−D. Substitution into the current integral cancels the trace of a symmetric matrix times Q. This part is standard. [Seifert review](https://arxiv.org/abs/1205.4176) provides the thermodynamic context.
+2. [Optical tweezers calibration, Eqs. 23–25](https://pmc.ncbi.nlm.nih.gov/articles/PMC10898575/) gives the scalar positive-lag correction. With drift −r the multiplier of exp(−kr) is [sinh(r/2)/(r/2)]². Scalar relaxation has no rotation branch. Their zero-lag formula is distinct, so extending the positive-lag formula to k=0 would be an error.
+3. [System aliasing preprint](https://arxiv.org/abs/1605.06973) treats ambiguities in the matrix exponential with additional constraints. Here even knowing F and all blurred positive lags can fail, while changing exposure supplies an extra matrix moment.
+4. [Continuous-time DSGE estimation](https://pure.au.dk/portal/en/publications/estimation-of-continuous-time-linear-dsge-models-from-discrete-ti/) discusses stock and flow measurements and local identification. This adjacent literature poses substantial priority risk. The operative comparison is global recovery using only three cross moments with one weighted integral per frame and no frequency bound.
+
+Public searches covered system aliasing, temporal aggregation of flows, multivariate integrated OU identification, shutter coding, motion blur and entropy inference. The specific UUR construction and arbitrary multiplicity claim were not located in the material checked. This limited search did not exhaust realization theory, generalized sampling or econometric identification. Some comparisons use abstracts only. No claim of a recognized open problem or first publication is made.
